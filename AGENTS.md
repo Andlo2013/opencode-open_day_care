@@ -37,6 +37,37 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
-## MCPs
+## Project
 
-- Playwright Screeshots y cualquier cosa relacionada Playwirght deben estar en la carpeta de `.playwright-mcp`
+- Next.js 16.5.2 (App Router) + React 19.3 + Tailwind 4 + TypeScript (strict). Early `open-daycare` scaffold; `README.md` is generic create-next-app boilerplate, not product spec.
+- `app/` is the app entry (`layout.tsx`, `page.tsx`, `globals.css`). `layout.tsx` uses Next 16 typed props (`LayoutProps<"/">`) and Geist fonts; `globals.css` uses Tailwind v4 `@import "tailwindcss"` and `@theme inline` tokens.
+
+## Commands
+
+- `npm run dev` — Next dev server.
+- `npm run build` — production build (`next build`).
+- `npm run start` — serve production build.
+- `npm run lint` — runs `eslint` (flat config: `eslint.config.mjs`, extends `eslint-config-next` core-web-vitals + TypeScript).
+- No test script/framework is configured.
+
+## Config quirks (source of truth: `next.config.ts` / `tsconfig.json`)
+
+- `next.config.ts` enables `cacheComponents: true`, `partialPrefetching: true`, and `experimental.agentFeedback: true`.
+- Tailwind v4 is wired via Turbopack rule (`*.css` -> `@tailwindcss/turbopack` loader); there is no `postcss.config.*` or `tailwind.config.*`.
+- TS path alias: `@/*` maps to the repo root.
+
+## Repo context
+
+- `references/pantallas/*.dc.html` and `references/screenshots/*` are Spanish UI mockups/screenshots for the intended daycare product; use as design/flow reference, not runnable app code.
+- `.agents/skills/` contains installed skills (`spec`, `spec-impl` from `Klerith/fernando-skills`; see `skills-lock.json`).
+- No CI workflows are present.
+
+## Tooling
+
+- Playwright MCP is configured in `opencode.json`; save Playwright screenshots/artifacts under `.playwright-mcp/`.
+- Use Context7 MCP for up-to-date Next.js/framework/library docs before relying on training knowledge.
+
+## Spec Driven Development - Skills
+
+- /spec Usaremos esta skill para crear las especificaciones
+- /spec-impl Usaremos esta skill para hacer las implementaciones

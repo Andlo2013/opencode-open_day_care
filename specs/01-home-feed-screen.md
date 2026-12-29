@@ -1,6 +1,6 @@
 ﻿# SPEC 01 — Pantalla home de feed
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** —
 > **Fecha:** 2026-12-18
 > **Objetivo:** Implementar la pantalla de feed como home (`/`) de OpenDayCare, con estilo idéntico a `references/pantallas/feed.dc.html` y datos mock reemplazables por servicios reales.

@@ -1,6 +1,6 @@
 # SPEC 02 — Pantallas de niños y perfil de niño
 
-> **Estado:** Draft
+> **Estado:** Approved
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-28
 > **Objetivo:** Implementar la lista de niños (`/kids`) y el perfil de niño (`/kids/{id}`) con apariencia idéntica a las referencias, usando datos mock tipados reemplazables por servicios reales.
@@ -176,12 +176,12 @@ Regla: no dejar archivos de implementación sueltos directamente en `app/compone
 
 ## Riesgos
 
-| Riesgo | Mitigación |
-| --- | --- |
-| El sidebar hoy está hardcodeado a Feed activo y es server component puro | Ajustar `sidebar.tsx` para calcular el activo por ruta (p. ej. `usePathname()` en componente cliente) manteniendo estilos/markup idénticos. |
-| Diferencias visuales menores frente al HTML estático | Copiar valores CSS de la referencia (px, colores, sombras, radios) y verificar visualmente con Playwright MCP contra `ninos.dc.html` y `perfil-nino.dc.html`. |
-| El GUID reservado para NotFound se filtra por accidente al mock | Incluir criterio de aceptación explícito y revisar el mock para garantizar que `26fa94fa-d7b3-4b9d-b65c-b8c879a910cf` no exista. |
-| Next.js 16 usa App Router con `cacheComponents` habilitado | Implementar la ruta dinámica siguiendo las convenciones de Next 16 para params y `notFound()`; validar con `npm run build`. |
+| Riesgo                                                                   | Mitigación                                                                                                                                                    |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El sidebar hoy está hardcodeado a Feed activo y es server component puro | Ajustar `sidebar.tsx` para calcular el activo por ruta (p. ej. `usePathname()` en componente cliente) manteniendo estilos/markup idénticos.                   |
+| Diferencias visuales menores frente al HTML estático                     | Copiar valores CSS de la referencia (px, colores, sombras, radios) y verificar visualmente con Playwright MCP contra `ninos.dc.html` y `perfil-nino.dc.html`. |
+| El GUID reservado para NotFound se filtra por accidente al mock          | Incluir criterio de aceptación explícito y revisar el mock para garantizar que `26fa94fa-d7b3-4b9d-b65c-b8c879a910cf` no exista.                              |
+| Next.js 16 usa App Router con `cacheComponents` habilitado               | Implementar la ruta dinámica siguiendo las convenciones de Next 16 para params y `notFound()`; validar con `npm run build`.                                   |
 
 ## Qué **no** hay en esta spec
 

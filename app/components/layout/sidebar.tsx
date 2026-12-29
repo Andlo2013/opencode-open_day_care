@@ -1,4 +1,7 @@
+﻿"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { CurrentUser } from "@/lib/types/feed/feed.types";
 
 interface SidebarProps {
@@ -7,6 +10,17 @@ interface SidebarProps {
 }
 
 export function Sidebar({ roomName, currentUser }: SidebarProps) {
+  const pathname = usePathname();
+  const isFeedActive = pathname === "/";
+  const isKidsActive = pathname === "/kids" || pathname.startsWith("/kids/");
+
+  const navItemBaseClassName =
+    "flex items-center gap-3 rounded-xl px-3 py-[11px] text-[14.5px]";
+  const navItemActiveClassName =
+    "bg-coral-soft font-extrabold text-coral-strong";
+  const navItemInactiveClassName =
+    "bg-transparent font-semibold text-text-secondary";
+
   return (
     <aside className="sticky top-0 flex h-screen w-[248px] flex-none flex-col border-r border-border bg-surface px-4 py-6">
       <div className="flex items-center gap-[11px] px-2 pb-[22px] pt-1">
@@ -64,7 +78,9 @@ export function Sidebar({ roomName, currentUser }: SidebarProps) {
       <nav className="flex flex-1 flex-col gap-1">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-xl bg-coral-soft px-3 py-[11px] text-[14.5px] font-extrabold text-coral-strong"
+          className={`${navItemBaseClassName} ${
+            isFeedActive ? navItemActiveClassName : navItemInactiveClassName
+          }`}
         >
           <svg
             width="19"
@@ -82,7 +98,12 @@ export function Sidebar({ roomName, currentUser }: SidebarProps) {
           Feed
         </Link>
 
-        <div className="flex items-center gap-3 rounded-xl bg-transparent px-3 py-[11px] text-[14.5px] font-semibold text-text-secondary">
+        <Link
+          href="/kids"
+          className={`${navItemBaseClassName} ${
+            isKidsActive ? navItemActiveClassName : navItemInactiveClassName
+          }`}
+        >
           <svg
             width="19"
             height="19"
@@ -99,9 +120,11 @@ export function Sidebar({ roomName, currentUser }: SidebarProps) {
             <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 20a5 5 0 0 1 5.5-4.9" />
           </svg>
           Niños
-        </div>
+        </Link>
 
-        <div className="flex items-center gap-3 rounded-xl bg-transparent px-3 py-[11px] text-[14.5px] font-semibold text-text-secondary">
+        <div
+          className={`${navItemBaseClassName} ${navItemInactiveClassName}`}
+        >
           <svg
             width="19"
             height="19"
@@ -118,7 +141,9 @@ export function Sidebar({ roomName, currentUser }: SidebarProps) {
           Avisos
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl bg-transparent px-3 py-[11px] text-[14.5px] font-semibold text-text-secondary">
+        <div
+          className={`${navItemBaseClassName} ${navItemInactiveClassName}`}
+        >
           <svg
             width="19"
             height="19"

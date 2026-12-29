@@ -128,15 +128,15 @@ Regla: no dejar archivos de implementación sueltos directamente en `app/compone
 
 ## Criterios de aceptación
 
-- [ ] Al abrir `/` se muestra el shell completo (sidebar + feed) con apariencia visual idéntica a `references/pantallas/feed.dc.html` (paleta, tipografías, tamaños, espaciados, radios, sombras, bordes).
-- [ ] El sidebar muestra la marca “OpenDayCare / Sala Soles”, el CTA “Nueva publicación”, los ítems Feed/Niños/Avisos/Mi cuenta y el bloque de “Caro Giménez / Maestra · Soles”.
-- [ ] “Feed” aparece como ítem activo y es el único enlace de navegación funcional (apunta a `/`). Los demás ítems/acciones no navegan a URLs inexistentes.
-- [ ] El feed muestra el encabezado (“GUARDERÍA · SALA SOLES”, “Buenas, Caro”, “12 niños · martes 17 jun”), el composer, el separador “PUBLICADO HOY” y las 3 publicaciones de la referencia.
-- [ ] La publicación de actividad muestra el placeholder de foto punteado con icono y texto “Foto · pintando con témperas” (sin imagen real).
-- [ ] Los datos visibles provienen de una implementación mock detrás de un contrato tipado (`lib/types/feed/feed.types.ts` + `lib/services/feed/feed.service.ts`), de modo que reemplazar el mock por un servicio real no requiera cambiar la UI.
-- [ ] Los archivos de componentes/tipos/servicios quedan organizados en subcarpetas por sección/dominio (sin archivos sueltos en `app/components/`, `lib/types/` ni `lib/services/`).
-- [ ] No hay dark mode activo ni restos visuales del scaffold de create-next-app en `/`.
-- [ ] `npm run lint` y `npm run build` terminan sin errores.
+- [x] Al abrir `/` se muestra el shell completo (sidebar + feed) con apariencia visual idéntica a `references/pantallas/feed.dc.html` (paleta, tipografías, tamaños, espaciados, radios, sombras, bordes).
+- [x] El sidebar muestra la marca "OpenDayCare / Sala Soles", el CTA "Nueva publicación", los ítems Feed/Niños/Avisos/Mi cuenta y el bloque de "Caro Giménez / Maestra · Soles".
+- [x] "Feed" aparece como ítem activo y es el único enlace de navegación funcional (apunta a `/`). Los demás ítems/acciones no navegan a URLs inexistentes.
+- [x] El feed muestra el encabezado ("GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun"), el composer, el separador "PUBLICADO HOY" y las 3 publicaciones de la referencia.
+- [x] La publicación de actividad muestra el placeholder de foto punteado con icono y texto "Foto · pintando con témperas" (sin imagen real).
+- [x] Los datos visibles provienen de una implementación mock detrás de un contrato tipado (`lib/types/feed/feed.types.ts` + `lib/services/feed/feed.service.ts`), de modo que reemplazar el mock por un servicio real no requiera cambiar la UI.
+- [x] Los archivos de componentes/tipos/servicios quedan organizados en subcarpetas por sección/dominio (sin archivos sueltos en `app/components/`, `lib/types/` ni `lib/services/`).
+- [x] No hay dark mode activo ni restos visuales del scaffold de create-next-app en `/`.
+- [x] `npm run lint` y `npm run build` terminan sin errores.
 
 ## Decisiones
 

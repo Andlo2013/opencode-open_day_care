@@ -37,7 +37,7 @@ Recibes la ruta o nombre de un spec en `specs/` (ej. `specs/01-home-feed-screen.
    - Aplica a criterios visuales/UI, rutas renderizadas, contenido visible, navegación y comparación con referencias.
    - **Arranque de la app**: si no hay una URL base ya proporcionada y funcionando, lanza tú mismo el proyecto (`npm run dev` en el directorio del proyecto). Intenta como máximo 3 veces (por ejemplo: puerto ocupado, arranque fallido, no responde). En cada intento verifica si responde en `http://localhost:3000` (o el puerto que indique la salida).
    - Si tras 3 intentos no puedes dejar la app corriendo/accesible, **detén el arranque**, notifica al usuario claramente y pídele que lance el proyecto manualmente y te pase la URL. No continúes con criterios visuales hasta tener URL; mientras tanto puedes avanzar con criterios no visuales.
-   - Con la app arriba: navega a la ruta del criterio con Playwright MCP, toma capturas de evidencia y guárdalas en `.playwright-mcp/` (nombres descriptivos, ej. `spec-01-home-feed.png`).
+   - Con la app arriba: navega a la ruta del criterio con Playwright MCP, toma capturas de evidencia y guárdalas en `.playwright-mcp/<spec-name>/` (nombres descriptivos, ej. `spec-01-home-feed.png`).
    - Compara la captura contra la referencia indicada por el spec (`references/pantallas/*.dc.html` y/o `references/screenshots/*`). Lee las imágenes/capturas con la herramienta de lectura para evaluarlas con visión.
    - No declares "idéntico" sin comparar evidencia visual; reporta diferencias concretas si las hay.
 
@@ -57,12 +57,12 @@ Recibes la ruta o nombre de un spec en `specs/` (ej. `specs/01-home-feed-screen.
      - Criterios cumplidos (`[x]`).
      - Criterios fallidos / parciales (`[ ]`) con causa.
      - Criterios no verificables (y qué falta).
-     - Evidencia: archivos revisados, comandos ejecutados, capturas en `.playwright-mcp/`, y consultas de Context7 realizadas.
+     - Evidencia: archivos revisados, comandos ejecutados, capturas en `.playwright-mcp/<spec-name>`, y consultas de Context7 realizadas.
      - Recomendaciones concretas para cerrar los criterios pendientes.
 
 ## Reglas
 
-- No modifiques código de la app; solo specs (`specs/**`) y capturas generadas por Playwright en `.playwright-mcp/`.
+- No modifiques código de la app; solo specs (`specs/**`) y capturas generadas por Playwright en `.playwright-mcp/<spec-name>`.
 - No marques un criterio sin evidencia.
 - Respeta convenciones del proyecto: nombres de código en inglés; copy de UI en español.
 - Si un criterio mezcla varias comprobaciones, verifícalas por separado; solo márcalo `[x]` si todas pasan.
